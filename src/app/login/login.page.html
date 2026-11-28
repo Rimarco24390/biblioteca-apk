@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Ingreso al Sistema</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+    <div class="marca">
+      <img src="assets/icon/libro.png" alt="Logo de la biblioteca" class="logo">
+      <h1>Biblioteca UAJMS</h1>
+      <p>Ingrese para ver sus préstamos</p>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+        <form (ngSubmit)="ingresar()">
+          <ion-input label="Nombre de Usuario" labelPlacement="floating" fill="outline" name="usuario"
+                     maxlength="15" autocomplete="username" [(ngModel)]="usuario">
+            <ion-icon slot="start" name="person-outline" aria-hidden="true"></ion-icon>
+          </ion-input>
+
+          <ion-input type="password" label="Password" labelPlacement="floating" fill="outline" name="clave"
+                     autocomplete="current-password" [(ngModel)]="clave">
+            <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
+
+          @if (error()) {
+            <ion-text color="danger">
+              <p class="error"><ion-icon name="alert-circle-outline"></ion-icon> {{ error() }}</p>
+            </ion-text>
+          }
+
+          <ion-button type="submit" expand="block" [disabled]="cargando()">
+            @if (cargando()) {
+              <ion-spinner name="crescent"></ion-spinner>
+            } @else {
+              <ion-icon slot="start" name="log-in-outline"></ion-icon>
+              Ingresar
+            }
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar color="primary">
+    <ion-title size="small" class="ion-text-center">Sistema Bibliotecario · UAJMS 2026</ion-title>
+  </ion-toolbar>
+</ion-footer>

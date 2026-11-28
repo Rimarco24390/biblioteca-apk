@@ -1,0 +1,68 @@
+.portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 8px 8px 0;
+}
+
+.icono-libro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: var(--biblio-beige-claro);
+  border: 1px solid var(--biblio-borde);
+  color: var(--ion-color-primary);
+  font-size: 40px;
+}
+
+.portada h1 {
+  margin: 6px 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.autores {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--ion-color-medium);
+}
+
+ion-note {
+  max-width: 60%;
+  text-align: right;
+  white-space: normal;
+}
+
+.subtitulo {
+  margin: 8px 4px 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.resumen {
+  margin: 0 4px 16px;
+  color: var(--ion-color-medium-shade);
+  line-height: 1.45;
+}
+
+.sk-icono {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+}
+
+.sk-titulo {
+  width: 70%;
+  height: 22px;
+}
+
+.sk-linea {
+  width: 45%;
+}

@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Datos del Libro</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()" aria-label="Cerrar">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (error()) {
+    <ion-text color="danger"><p>{{ error() }}</p></ion-text>
+  } @else if (libro(); as l) {
+    <div class="portada">
+      <div class="icono-libro"><ion-icon name="book-outline"></ion-icon></div>
+      <h1>{{ l.titulo }}</h1>
+      <p class="autores">
+        <ion-icon name="person-outline"></ion-icon>
+        {{ autores(l) }}
+      </p>
+      <ion-chip color="primary" outline="true">Inv. {{ codinv }}</ion-chip>
+    </div>
+
+    <ion-list inset="true">
+      <ion-item>
+        <ion-icon name="business-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>Editorial</ion-label>
+        <ion-note slot="end">{{ l.editorial }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-icon name="folder-open-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>Área</ion-label>
+        <ion-note slot="end">{{ l.area }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-icon name="pricetag-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>Tipo</ion-label>
+        <ion-note slot="end">{{ tipos(l) || '—' }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-icon name="barcode-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>ISBN</ion-label>
+        <ion-note slot="end">{{ l.isbn || '—' }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-icon name="layers-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>Edición</ion-label>
+        <ion-note slot="end">{{ l.edicion ?? '—' }}</ion-note>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>Publicación</ion-label>
+        <ion-note slot="end">{{ fechaCorta(l.fechapub) }}</ion-note>
+      </ion-item>
+    </ion-list>
+
+    @if (l.resumen) {
+      <h2 class="subtitulo">Resumen</h2>
+      <p class="resumen">{{ l.resumen }}</p>
+    }
+
+    @if (documento(l); as url) {
+      <ion-button expand="block" [href]="url" target="_blank">
+        <ion-icon slot="start" name="document-text-outline"></ion-icon>
+        Ver documento digital
+      </ion-button>
+    }
+  } @else {
+    <div class="portada">
+      <ion-skeleton-text animated="true" class="sk-icono"></ion-skeleton-text>
+      <ion-skeleton-text animated="true" class="sk-titulo"></ion-skeleton-text>
+      <ion-skeleton-text animated="true" class="sk-linea"></ion-skeleton-text>
+    </div>
+    <ion-list inset="true">
+      @for (n of [1, 2, 3, 4, 5]; track n) {
+        <ion-item><ion-label><ion-skeleton-text animated="true"></ion-skeleton-text></ion-label></ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>

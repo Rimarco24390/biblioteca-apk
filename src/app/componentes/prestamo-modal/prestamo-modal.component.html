@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Préstamo Nº {{ prestamo.codp }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()" aria-label="Cerrar">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="resumen">
+    @if (prestamo.pendientes === 0) {
+      <ion-badge color="success">Devuelto</ion-badge>
+    } @else if (vencido()) {
+      <ion-badge color="danger">Vencido</ion-badge>
+    } @else {
+      <ion-badge color="warning">En curso</ion-badge>
+    }
+    <p>{{ prestamo.libros - prestamo.pendientes }} de {{ prestamo.libros }} libro(s) devuelto(s)</p>
+    <ion-progress-bar [value]="avance()" [color]="prestamo.pendientes === 0 ? 'success' : 'primary'"></ion-progress-bar>
+  </div>
+
+  <ion-list inset="true">
+    <ion-item>
+      <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>Fecha del préstamo</ion-label>
+      <ion-note slot="end">{{ fechaCorta(prestamo.fecha) }}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-icon name="play-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>Fecha de inicio</ion-label>
+      <ion-note slot="end">{{ fechaCorta(prestamo.fini) }}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-icon name="flag-outline" slot="start" [color]="vencido() ? 'danger' : 'primary'"></ion-icon>
+      <ion-label>Fecha de devolución</ion-label>
+      <ion-note slot="end" [color]="vencido() ? 'danger' : undefined">{{ fechaCorta(prestamo.ffin) }}</ion-note>
+    </ion-item>
+    <ion-item lines="none">
+      <ion-icon [name]="prestamo.tipopres === 2 ? 'library-outline' : 'home-outline'" slot="start" color="primary"></ion-icon>
+      <ion-label>Tipo de préstamo</ion-label>
+      <ion-note slot="end">{{ tipoPrestamo(prestamo.tipopres) }}</ion-note>
+    </ion-item>
+  </ion-list>
+
+  <ion-list inset="true">
+    <ion-list-header>
+      <ion-label>Libros prestados</ion-label>
+    </ion-list-header>
+
+    @if (error()) {
+      <ion-item lines="none"><ion-text color="danger">{{ error() }}</ion-text></ion-item>
+    } @else if (libros(); as lista) {
+      @for (libro of lista; track libro.codinv; let ultimo = $last) {
+        <ion-item [button]="true" [detail]="true" (click)="verLibro(libro)" [lines]="ultimo ? 'none' : 'full'">
+          <ion-icon name="book-outline" slot="start" color="primary"></ion-icon>
+          <ion-label>
+            <h2>{{ libro.titulo }}</h2>
+            <p>Inventario {{ libro.codinv }}</p>
+          </ion-label>
+          @if (libro.estado === 1) {
+            <ion-badge slot="end" color="warning"><ion-icon name="time-outline"></ion-icon> Prestado</ion-badge>
+          } @else {
+            <ion-badge slot="end" color="success"><ion-icon name="checkmark-circle-outline"></ion-icon> Devuelto</ion-badge>
+          }
+        </ion-item>
+      }
+    } @else {
+      @for (n of [1, 2]; track n) {
+        <ion-item>
+          <ion-label>
+            <h2><ion-skeleton-text animated="true" style="width: 70%"></ion-skeleton-text></h2>
+            <p><ion-skeleton-text animated="true" style="width: 35%"></ion-skeleton-text></p>
+          </ion-label>
+        </ion-item>
+      }
+    }
+  </ion-list>
+  <p class="pista">Toque un libro para ver sus datos.</p>
+</ion-content>

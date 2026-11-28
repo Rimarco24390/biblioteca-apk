@@ -1,0 +1,32 @@
+.resumen {
+  padding: 18px 20px 4px;
+  text-align: center;
+}
+
+.resumen p {
+  margin: 8px 0;
+  color: var(--ion-color-medium);
+}
+
+ion-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+}
+
+ion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+}
+
+ion-item h2 {
+  white-space: normal;
+}
+
+.pista {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ion-color-medium);
+}

@@ -1,0 +1,25 @@
+/*Estilos de Ionic*/
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/*Sin modo oscuro*/
+/*@import '@ionic/angular/css/palettes/dark.system.css';*/
+
+ion-card {
+  border: 1px solid var(--biblio-borde);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+ion-list[inset="true"],
+ion-list.list-inset {
+  border: 1px solid var(--biblio-borde);
+}

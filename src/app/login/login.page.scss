@@ -1,0 +1,48 @@
+.contenedor {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.marca {
+  text-align: center;
+  margin: 24px 0 8px;
+}
+
+.logo {
+  width: 104px;
+  height: 104px;
+  padding: 16px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--biblio-borde);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.marca h1 {
+  margin: 8px 0 4px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.marca p {
+  margin: 0;
+  color: var(--ion-color-medium);
+}
+
+ion-input {
+  margin-bottom: 14px;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+
+ion-button {
+  margin-top: 4px;
+}

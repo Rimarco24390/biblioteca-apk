@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis Préstamos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="salir()" aria-label="Cerrar sesión">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="cargar($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <!--Saludo-->
+  <div class="cabecera">
+    <ion-avatar class="avatar">{{ iniciales() }}</ion-avatar>
+    <div>
+      <p class="hola">Hola,</p>
+      <h1>{{ sesion?.user }}</h1>
+      @if (sesion?.cedula; as ci) {
+        <p class="ci">CI {{ ci }}</p>
+      }
+    </div>
+  </div>
+
+  <ion-segment [value]="filtro()" (ionChange)="cambiarFiltro($event.detail.value)" class="ion-padding-horizontal">
+    <ion-segment-button value="todos"><ion-label>Todos</ion-label></ion-segment-button>
+    <ion-segment-button value="pendientes"><ion-label>En curso</ion-label></ion-segment-button>
+    <ion-segment-button value="devueltos"><ion-label>Devueltos</ion-label></ion-segment-button>
+  </ion-segment>
+
+  @if (error()) {
+    <ion-text color="danger"><p class="ion-padding-horizontal">{{ error() }}</p></ion-text>
+  }
+
+  @if (prestamos() === null) {
+    @for (n of [1, 2, 3]; track n) {
+      <ion-card>
+        <ion-card-header>
+          <ion-skeleton-text animated="true" style="width: 40%"></ion-skeleton-text>
+          <ion-skeleton-text animated="true" style="width: 75%; height: 20px"></ion-skeleton-text>
+        </ion-card-header>
+        <ion-card-content><ion-skeleton-text animated="true" style="width: 60%"></ion-skeleton-text></ion-card-content>
+      </ion-card>
+    }
+  } @else {
+    @for (p of visibles(); track p.codp) {
+      <ion-card button="true" (click)="verPrestamo(p)" [class.vencido]="vencido(p)">
+        <ion-card-header>
+          <div class="fila-titulo">
+            <ion-card-subtitle>Préstamo Nº {{ p.codp }}</ion-card-subtitle>
+            @if (p.pendientes === 0) {
+              <ion-badge color="success">Devuelto</ion-badge>
+            } @else if (vencido(p)) {
+              <ion-badge color="danger">Vencido</ion-badge>
+            } @else {
+              <ion-badge color="warning">En curso</ion-badge>
+            }
+          </div>
+          <ion-card-title class="fechas">
+            <ion-icon name="calendar-outline"></ion-icon>
+            {{ fechaCorta(p.fini) }}
+            <ion-icon name="arrow-forward-outline" class="flecha"></ion-icon>
+            {{ fechaCorta(p.ffin) }}
+          </ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="datos-prestamo">
+            <span>
+              <ion-icon [name]="p.tipopres === 2 ? 'library-outline' : 'home-outline'"></ion-icon>
+              {{ tipoPrestamo(p.tipopres) }}
+            </span>
+            <span>
+              <ion-icon name="book-outline"></ion-icon>
+              {{ p.libros }} libro(s)
+            </span>
+            @if (p.pendientes > 0) {
+              <span [class]="vencido(p) ? 'texto-vencido' : 'texto-pendiente'">
+                <ion-icon [name]="vencido(p) ? 'alert-circle-outline' : 'time-outline'"></ion-icon>
+                {{ p.pendientes }} por devolver
+              </span>
+            }
+          </div>
+          <ion-progress-bar [value]="avance(p)" [color]="p.pendientes === 0 ? 'success' : 'primary'"></ion-progress-bar>
+        </ion-card-content>
+      </ion-card>
+    } @empty {
+      @if (!error()) {
+      <div class="vacio">
+        <ion-icon name="library-outline"></ion-icon>
+        <h2>{{ filtro() === 'todos' ? 'No tiene préstamos registrados' : 'No hay préstamos en esta lista' }}</h2>
+        <p>Cuando la biblioteca le preste un libro, aparecerá aquí.</p>
+      </div>
+      }
+    }
+  }
+</ion-content>
